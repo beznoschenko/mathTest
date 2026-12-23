@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Математика: підготовка до НМТ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fbfcff; --grid: #dce7f5; --ink: #1b2a5e; --soft: #56628a;
+    --pen: #2347c5; --margin: #d8455f; --marker: #ffe57a; --line: #c3d0e6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font: 400 18px/1.55 "Golos Text", system-ui, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .page { max-width: 820px; margin: 0 auto; padding: 24px 20px 72px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+  header strong { font-weight: 800; }
+  h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.08; font-weight: 800; margin: 0 0 16px; text-wrap: balance; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 16px; }
+  .sheet { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--margin); padding: 28px; }
+  .soft { color: var(--soft); font-size: 16px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; min-height: 48px; padding: 10px 22px; border: 2px solid var(--pen); border-radius: 6px; background: #fff; color: var(--pen); font-weight: 600; }
+  button:hover { background: #edf2ff; }
+  button.main { background: var(--pen); color: #fff; }
+  button.main:hover { background: #1a379f; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+  input[type=text] { width: 100%; max-width: 340px; min-height: 48px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 6px; background: #fff; }
+  label.field { display: block; font-weight: 600; margin-bottom: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .numbers button { width: 100%; min-height: 40px; padding: 0; border: 1px solid var(--line); color: var(--ink); font-weight: 400; font-size: 16px; }
+  .numbers .done { background: var(--marker); }
+  .numbers [aria-current] { outline: 3px solid var(--pen); outline-offset: 0; font-weight: 800; }
+  .question { font-size: 21px; margin-bottom: 20px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .option { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 14px; margin-bottom: 8px; border: 2px solid var(--line); border-radius: 6px; cursor: pointer; }
+  .option:hover { border-color: var(--pen); }
+  .option:has(:checked) { background: var(--marker); border-color: var(--ink); }
+  .option:has(:focus-visible) { outline: 3px solid var(--pen); outline-offset: 2px; }
+  .option input { position: absolute; opacity: 0; }
+  .letter { font-weight: 800; min-width: 1.1em; }
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  .match div { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+  .match select { min-height: 44px; min-width: 76px; margin-left: auto; padding: 4px 8px; border: 2px solid var(--line); border-radius: 6px; background: #fff; }
+  .match select.set { background: var(--marker); border-color: var(--ink); }
+  dialog { width: min(720px, calc(100vw - 24px)); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: 6px; color: inherit; }
+  dialog::backdrop { background: rgb(27 42 94 / .5); }
+  .bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .bar h2 { margin: 0; }
+  details { border-bottom: 1px solid var(--line); padding: 0 20px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 20px; padding: 16px 0; }
+  details ul, details ol { padding-left: 22px; margin: 0 0 16px; }
+  details li { margin-bottom: 10px; }
+  .ex, .warn { padding: 10px 14px; }
+  .ex { background: #edf2ff; }
+  .warn { background: #fff4c4; }
+  .error { color: #a81e38; font-weight: 600; }
+  .katex { font-size: 1.1em; }
+  .katex-error { color: inherit !important; }
+  @media (max-width: 600px) {
+    .page { padding: 16px 12px 48px; }
+    .sheet { padding: 20px 16px; }
+    .match { grid-template-columns: 1fr; }
+    .question { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <strong>Математика · НМТ</strong>
+    <button id="openMemos" type="button">Пам’ятки</button>
+  </header>
+
+  <main>
+    <section id="start">
+      <h1>Перевір, що пам’ятаєш</h1>
+      <p>56 завдань на чотири теми: види чисел, відсотки й пропорції, степені та многочлени, лінійні рівняння. Завдання йдуть упереміш.</p>
+      <p>Відповіді зберігаються в цьому браузері. Можна закрити сторінку й продовжити пізніше на тому самому пристрої.</p>
+      <form id="startForm">
+        <label class="field" for="name">Ім’я та прізвище</label>
+        <input type="text" id="name" required maxlength="60" autocomplete="name">
+        <div class="row"><button class="main">Почати тест</button></div>
+      </form>
+    </section>
+
+    <section id="test" hidden>
+      <div class="sheet">
+        <p class="soft" id="where"></p>
+        <div id="card"></div>
+        <div class="row">
+          <button type="button" id="prev">Назад</button>
+          <button type="button" id="next" class="main">Далі</button>
+        </div>
+      </div>
+      <ol class="numbers" id="numbers" aria-label="Усі завдання"></ol>
+      <div class="row"><button type="button" id="finish">Завершити тест</button></div>
+    </section>
+
+    <section id="end" hidden>
+      <div class="sheet" aria-live="polite">
+        <h2 id="endTitle" tabindex="-1"></h2>
+        <p id="endText"></p>
+        <div class="row" id="endButtons">
+          <button type="button" id="send" class="main">Надіслати</button>
+          <button type="button" id="back">Повернутися до завдань</button>
+          <button type="button" id="copy" hidden>Скопіювати відповіді</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="all" hidden></section>
+  </main>
+</div>
+
+<dialog id="memos" aria-labelledby="memosTitle">
+  <div class="bar"><h2 id="memosTitle">Пам’ятки</h2><button type="button" id="closeMemos">Закрити</button></div>
+  <div id="memoList"></div>
+</dialog>
+
+<script>
+// Адреса вебзастосунку Google Apps Script (закінчується на /exec)
+const SEND_URL = 'https://script.google.com/macros/s/AKfycbyij44lN5dV5fr_UHzstos04_9VO802jvwvSccpzbB3ubkgaRxHbM1m-t6geLDUnK3M/exec';
+
+// Формули пишемо між $...$ (LaTeX). Правильних відповідей тут немає: сторінку бачить будь-хто. Ключ у script.gs.
+// {q, o}: одна відповідь; {q, l, o}: відповідність; {q}: коротка відповідь.
+const T = String.raw;
+const TOPICS = [
+  [ // 1. Види чисел
+    { q: 'Знайдіть найбільший спільний дільник чисел 90 і 150.', o: ['10', '15', '30', '45', '450'] },
+    { q: 'Яке з наведених чисел ділиться на 45 без остачі?', o: ['1449', '2340', '2415', '3120', '4554'] },
+    { q: T`Обчисліть $\dfrac34+\dfrac16-\dfrac58$.`, o: [T`$\dfrac14$`, T`$\dfrac7{24}$`, T`$\dfrac13$`, T`$\dfrac5{12}$`, T`$\dfrac{37}{24}$`] },
+    { q: T`Обчисліть $\left(2{,}3-\dfrac45\right):0{,}75$.`, o: ['0,5', '1,125', '2', '2,5', '20'] },
+    { q: T`Обчисліть $(-7)\cdot(-4)-36:(-9)$.`, o: ['$-32$', '$-24$', '$7$', '$24$', '$32$'] },
+    { q: T`Скільки цілих чисел лежить на координатній прямій між числами $-5{,}3$ і $2{,}8$?`, o: ['6', '7', '8', '9', '10'] },
+    { q: T`У якому рядку числа $-\dfrac34$, $-0{,}8$ і $-\dfrac79$ записано в порядку зростання?`, o: [T`$-\dfrac34;\ -\dfrac79;\ -0{,}8$`, T`$-0{,}8;\ -\dfrac34;\ -\dfrac79$`, T`$-\dfrac79;\ -0{,}8;\ -\dfrac34$`, T`$-0{,}8;\ -\dfrac79;\ -\dfrac34$`, T`$-\dfrac34;\ -0{,}8;\ -\dfrac79$`] },
+    { q: 'Яке з чисел є цілим, але не є натуральним?', o: [T`$\dfrac{20}5$`, T`$-4{,}2$`, T`$-\dfrac{30}6$`, T`$\dfrac92$`, T`$-\dfrac{13}4$`] },
+    { q: 'Доберіть до кожного звичайного дробу (1–4) рівний йому десятковий (А–Д).', l: [T`$\dfrac58$`, T`$\dfrac9{20}$`, T`$\dfrac{11}{25}$`, T`$\dfrac{17}{40}$`], o: ['0,425', '0,44', '0,45', '0,58', '0,625'] },
+    { q: 'Доберіть до кожного виразу (1–4) його значення (А–Д).', l: [T`$-9+4\cdot(-3)$`, T`$(-9+4)\cdot(-3)$`, T`$15-(-6)-25$`, T`$-48:(-8):(-2)$`], o: ['$-21$', '$-4$', '$-3$', '$3$', '$15$'] },
+    { q: 'Від однієї зупинки відправляються автобуси трьох маршрутів: перший кожні 15 хв, другий кожні 20 хв, третій кожні 24 хв. Щойно вони вирушили одночасно. Через скільки хвилин вони вперше знову вирушать одночасно?' },
+    { q: T`Обчисліть $\left(\dfrac78-0{,}25\right):\dfrac5{12}$.` },
+    { q: 'Скільки натуральних дільників має число 144?' },
+    { q: T`Знайдіть суму всіх цілих чисел $x$, для яких $-28<x\leqslant 30$.` },
+  ],
+  [ // 2. Відношення, пропорції, відсотки
+    { q: T`Замініть відношення $\dfrac56:\dfrac{10}9$ рівним йому відношенням натуральних чисел.`, o: ['1 : 2', '2 : 3', '3 : 4', '4 : 3', '25 : 27'] },
+    { q: 'Для напою змішують сироп і воду у відношенні 3 : 7. Скільки мілілітрів сиропу треба на 350 мл напою?', o: ['35', '50', '105', '150', '245'] },
+    { q: T`Знайдіть $x$ із пропорції $3{,}2:x=4:6{,}5$.`, o: ['2', '5,2', '5,7', '8,125', '20,8'] },
+    { q: 'Вісім однакових насосів відкачують воду з котловану за 15 год. За скільки годин це зроблять 10 таких насосів?', o: ['10', '12', '13', '18,75', '30'] },
+    { q: 'Абонемент у басейн коштує 240 грн. Школярі мають знижку 35%. Скільки гривень заплатить за абонемент школяр?', o: ['84', '156', '205', '236', '324'] },
+    { q: 'У саду 40 дерев, із них 14 вишень. Скільки відсотків дерев у саду становлять вишні?', o: ['14%', '26%', '35%', '40%', '65%'] },
+    { q: 'Ціну планшета спочатку знизили на 20%, а потім нову ціну підвищили на 20%. Як змінилася ціна порівняно з початковою?', o: ['не змінилася', 'знизилася на 20%', 'знизилася на 16%', 'знизилася на 4%', 'підвищилася на 4%'] },
+    { q: 'Майстер виготовив 27 деталей. Це 36% замовлення. Скільки деталей у замовленні?', o: ['9,72', '43,2', '63', '75', '97,2'] },
+    { q: T`Доберіть до кожної пропорції (1–4) значення $x$, за якого вона правильна (А–Д).`, l: ['$x:8=9:6$', '$6:x=14:21$', '$1{,}5:0{,}6=x:4$', '$(x-2):5=8:10$'], o: ['6', '8', '9', '10', '12'] },
+    { q: 'Доберіть до кожного виразу (1–4) його значення (А–Д).', l: ['35% від числа 160', '140% від числа 35', '0,4% від числа 2000', '3,5% від числа 1800'], o: ['8', '49', '56', '63', '80'] },
+    { q: T`Відомо, що $x:y=2:7$. Знайдіть значення виразу $(3x+y):(y-x)$.` },
+    { q: 'Після знижки 35% рюкзак коштує 1170 грн. Скільки гривень він коштував до знижки?' },
+    { q: 'На депозит поклали 30 000 грн під 8% річних. Наприкінці кожного року банк додає нараховані відсотки до вкладу. Скільки гривень буде на рахунку через два роки, якщо гроші не знімати?' },
+    { q: 'Велосипедистка першого дня проїхала 25% маршруту, другого дня 60% решти, а третього останні 72 км. Скільки кілометрів завдовжки маршрут?' },
+  ],
+  [ // 3. Степені, одночлени, многочлени
+    { q: T`Обчисліть $-3^4+(-2)^5$.`, o: ['$-113$', '$-91$', '$-49$', '$49$', '$113$'] },
+    { q: T`Обчисліть $3^8\cdot 9^2:27^3$.`, o: ['1', '3', '9', '27', '81'] },
+    { q: T`Обчисліть $\left(\dfrac25\right)^{-2}-3^0+4^{-1}$.`, o: ['1,25', '5', '5,5', '6,5', '7,5'] },
+    { q: 'Товщина аркуша паперу приблизно 0,00012 м. Запишіть це число в стандартному вигляді.', o: [T`$1{,}2\cdot10^{-5}$`, T`$1{,}2\cdot10^{-4}$`, T`$1{,}2\cdot10^{-3}$`, T`$1{,}2\cdot10^{3}$`, T`$1{,}2\cdot10^{4}$`] },
+    { q: T`Подайте вираз $(-3ab^2)^3\cdot 2a^2b$ у вигляді одночлена стандартного вигляду.`, o: ['$54a^5b^7$', '$-18a^5b^7$', '$-54a^5b^7$', '$-54a^6b^6$', '$-54a^5b^6$'] },
+    { q: T`Знайдіть степінь одночлена $1{,}4x^3y^5z$.`, o: ['3', '5', '8', '9', '15'] },
+    { q: T`Спростіть вираз $(2x+5)(x-3)-2x^2$.`, o: ['$-15$', '$-x-15$', '$x-15$', '$-11x-15$', '$11x-15$'] },
+    { q: T`Подайте вираз $(x^2+2x-3)(3-x)$ у вигляді многочлена стандартного вигляду.`, o: ['$x^3+x^2+9x-9$', '$-x^3+5x^2+9x-9$', '$-x^3+x^2+3x-9$', '$-x^3+x^2-9x+9$', '$-x^3+x^2+9x-9$'] },
+    { q: 'Доберіть до кожного виразу (1–4) його значення (А–Д).', l: ['$2^9:2^6$', '$(3^2)^3:3^5$', T`$4^5\cdot0{,}25^5$`, T`$10^3:(2^2\cdot5^3)$`], o: ['1', '2', '3', '6', '8'] },
+    { q: 'Доберіть до кожного виразу (1–4) тотожно рівний йому многочлен (А–Д).', l: ['$3x(x+2)-6x$', '$(x-4)(x+1)$', '$(x+2)(x-2)-x(x-4)$', '$(x^2+3x)-(x^2-x+1)$'], o: ['$3x^2$', '$x^2+3x-4$', '$4x-4$', '$x^2-3x-4$', '$4x-1$'] },
+    { q: T`Обчисліть $(2^{15}-2^{12}):(7\cdot2^{13})$.` },
+    { q: T`Знайдіть значення виразу $a^{-4}\cdot(a^2)^{-3}:a^{-12}$, якщо $a=0{,}3$.` },
+    { q: T`Спростіть вираз $(3xy^2)^3:(9x^2y^4)$ і знайдіть його значення, якщо $x=-2$, $y=0{,}5$.` },
+    { q: T`Спростіть вираз $(a-4)(a+6)-(a+3)(a-2)$ і знайдіть його значення, якщо $a=2{,}5$.` },
+  ],
+  [ // 4. Лінійні рівняння
+    { q: 'Розв’яжіть рівняння $7-3(x+2)=2x-9$.', o: ['$-2$', '$1{,}6$', '$2$', '$8$', '$10$'] },
+    { q: 'Яке з рівнянь має безліч коренів?', o: ['$2(x+4)=2x+8$', '$2(x+4)=2x+4$', '$2(x+4)=x+8$', '$2x+8=0$', T`$0\cdot x=8$`] },
+    { q: T`Розв’яжіть рівняння $\dfrac{x+3}2-\dfrac{x-1}5=2$.`, o: ['$-3$', '$1$', T`$\dfrac73$`, '$3$', '$9$'] },
+    { q: 'За якого значення $a$ рівняння $(a+3)x=a-5$ не має коренів?', o: ['$-5$', '$-3$', '$0$', '$3$', '$5$'] },
+    { q: 'За якого значення $b$ число 2 є коренем рівняння $bx+5=4x-b$?', o: ['$-3$', '$-1$', '$1$', '$3$', T`$\dfrac{13}3$`] },
+    { q: 'Батько старший за сина на 26 років. Через 5 років батько буде втричі старшим за сина. Скільки років синові зараз?', o: ['8', '13', '18', '21', '34'] },
+    { q: 'Відстань між двома селами 100 км. З них одночасно назустріч одне одному виїхали двоє велосипедистів. Швидкість другого на 4 км/год більша за швидкість першого. Вони зустрілися через 2,5 год. Знайдіть швидкість першого велосипедиста (у км/год).', o: ['18', '20', '22', '36', '40'] },
+    { q: 'На двох полицях разом 50 книжок. Якщо з першої полиці переставити на другу 6 книжок, то на другій стане в 4 рази більше книжок, ніж на першій. Яке рівняння відповідає умові, якщо $x$ — початкова кількість книжок на першій полиці?', o: ['$50-x+6=4x-6$', '$4(56-x)=x-6$', '$44-x=4(x+6)$', '$56-x=4(x-6)$', '$x+6=4(50-x)$'] },
+    { q: 'Доберіть до кожного рівняння (1–4) його корінь (А–Д).', l: ['$0{,}4x-1{,}2=0$', '$9-2x=x+15$', T`$\dfrac x3-\dfrac x4=1$`, '$3(x+2)-4(x-1)=8$'], o: ['$-2$', '$2$', '$3$', '$6$', '$12$'] },
+    { q: 'Дано рівняння $a(a+3)x=a+3$ зі змінною $x$. Доберіть до кожного значення $a$ (1–4) правильне твердження (А–Д).', l: ['$a=0$', '$a=-3$', '$a=1$', '$a=2$'], o: ['$x=0{,}5$', 'рівняння має безліч коренів', '$x=1$', 'рівняння не має коренів', '$x=2$'] },
+    { q: 'Розв’яжіть рівняння $0{,}3(4x-5)-0{,}2(x+3)=0{,}5x+0{,}4$.' },
+    { q: 'За якого значення $m$ рівняння $4x+m=x+11$ і $2(x+3)=5x-6$ мають той самий корінь?' },
+    { q: 'За 4 зошити і 3 ручки заплатили 170 грн. Ручка на 10 грн дорожча за зошит. Скільки гривень коштує зошит?' },
+    { q: 'Із табору вийшов турист зі швидкістю 6 км/год. Через 1 год тією самою дорогою слідом за ним виїхав велосипедист зі швидкістю 16 км/год. Через скільки хвилин після свого виїзду велосипедист наздожене туриста?' },
+  ],
+];
+
+const MEMOS = [
+  ['Види чисел і подільність', T`
+    <ul>
+      <li>Натуральні: 1, 2, 3… Цілі: натуральні, протилежні до них і 0. Раціональні: усі, що можна записати дробом $\dfrac mn$, де $m$ ціле, $n$ натуральне.</li>
+      <li>Ділиться на 2: остання цифра парна. На 5: остання 0 або 5. На 4: дві останні цифри утворюють число, кратне 4.</li>
+      <li>Ділиться на 3 (на 9): сума цифр ділиться на 3 (на 9).</li>
+      <li>НСД: спільні прості множники в найменших степенях. НСК: усі прості множники в найбільших степенях.</li>
+      <li>Кількість дільників числа $p^a\cdot q^b$ дорівнює $(a+1)(b+1)$.</li>
+    </ul>
+    <p class="ex">$12=2^2\cdot3$, $\;18=2\cdot3^2$. НСД $=2\cdot3=6$, НСК $=2^2\cdot3^2=36$. Дільників у числа 12: $3\cdot2=6$.</p>
+    <p class="warn">Щоб перевірити подільність на складене число, розкладіть його на взаємно прості множники: на 12 ділиться те, що ділиться і на 3, і на 4.</p>`],
+  ['Дроби й від’ємні числа', T`
+    <ul>
+      <li>$\dfrac ab\pm\dfrac cd=\dfrac{ad\pm bc}{bd}$, $\quad\dfrac ab\cdot\dfrac cd=\dfrac{ac}{bd}$, $\quad\dfrac ab:\dfrac cd=\dfrac ab\cdot\dfrac dc$</li>
+      <li>Однакові знаки в множенні й діленні дають плюс, різні дають мінус.</li>
+      <li>$a-(-b)=a+b$</li>
+      <li>З двох від’ємних чисел більше те, модуль якого менший: $-2>-5$.</li>
+    </ul>
+    <p class="ex">$0{,}5-\dfrac13=\dfrac12-\dfrac13=\dfrac16$.</p>
+    <p class="warn">Спочатку множення і ділення, потім додавання і віднімання. Ділення кілька разів поспіль виконуємо зліва направо.</p>`],
+  ['Відношення і пропорції', T`
+    <ul>
+      <li>Якщо $a:b=c:d$, то $ad=bc$.</li>
+      <li>Поділити число у відношенні $m:n$: одна частина дорівнює числу, поділеному на $m+n$.</li>
+      <li>Пряма пропорційність: більше товару, більша вартість. Відношення величин стале.</li>
+      <li>Обернена пропорційність: більше працівників, менше часу. Добуток величин сталий.</li>
+    </ul>
+    <p class="ex">$x:4=9:12\;\Rightarrow\;x=\dfrac{4\cdot9}{12}=3$.</p>
+    <p class="warn">Якщо $x:y=1:3$, зручно позначити $x=k$, $y=3k$. Тоді $k$ скоротиться.</p>`],
+  ['Відсотки', T`
+    <ul>
+      <li>$p\%$ від числа $a$: $\;a\cdot\dfrac p{100}$</li>
+      <li>Число, $p\%$ якого дорівнюють $b$: $\;b:\dfrac p{100}$</li>
+      <li>Скільки відсотків становить $a$ від $b$: $\;\dfrac ab\cdot100\%$</li>
+      <li>Збільшити на $p\%$: помножити на $1+\dfrac p{100}$. Зменшити: на $1-\dfrac p{100}$.</li>
+      <li>Вклад $S$ під $p\%$ річних через $n$ років: $\;S\left(1+\dfrac p{100}\right)^n$</li>
+    </ul>
+    <p class="ex">Ціну 500 грн знизили на 10%: $500\cdot0{,}9=450$ грн.</p>
+    <p class="warn">Послідовні зміни не додаються: +10%, а потім −10% дають $1{,}1\cdot0{,}9=0{,}99$, тобто мінус 1%.</p>`],
+  ['Степені', T`
+    <ul>
+      <li>$a^m\cdot a^n=a^{m+n}$, $\quad a^m:a^n=a^{m-n}$, $\quad(a^m)^n=a^{mn}$</li>
+      <li>$(ab)^n=a^nb^n$, $\quad\left(\dfrac ab\right)^n=\dfrac{a^n}{b^n}$</li>
+      <li>$a^0=1$, $\quad a^{-n}=\dfrac1{a^n}$, $\quad\left(\dfrac ab\right)^{-n}=\left(\dfrac ba\right)^n$ (для $a\ne0$, $b\ne0$)</li>
+      <li>Стандартний вигляд: $a\cdot10^n$, де $1\leqslant a<10$, $n$ ціле.</li>
+    </ul>
+    <p class="ex">Зводимо до однієї основи: $4^3\cdot2=(2^2)^3\cdot2=2^7=128$.</p>
+    <p class="warn">$-2^4=-16$, але $(-2)^4=16$.</p>`],
+  ['Одночлени й многочлени', T`
+    <ul>
+      <li>Степінь одночлена: сума показників усіх змінних. У $x$ без показника він дорівнює 1.</li>
+      <li>$(a+b)(c+d)=ac+ad+bc+bd$</li>
+      <li>$(a+b)^2=a^2+2ab+b^2$, $\quad(a-b)^2=a^2-2ab+b^2$</li>
+      <li>$a^2-b^2=(a-b)(a+b)$</li>
+    </ul>
+    <p class="ex">$(x+1)(x-5)=x^2-5x+x-5=x^2-4x-5$.</p>
+    <p class="warn">Мінус перед дужками змінює знак кожного доданка: $-(x^2-3x+2)=-x^2+3x-2$.</p>`],
+  ['Лінійні рівняння', T`
+    <ol>
+      <li>Є дроби: помножте обидві частини на спільний знаменник.</li>
+      <li>Розкрийте дужки.</li>
+      <li>Доданки з $x$ перенесіть ліворуч, числа праворуч. При перенесенні знак змінюється.</li>
+      <li>Зведіть подібні й поділіть на коефіцієнт біля $x$.</li>
+    </ol>
+    <p>Рівняння $ax=b$: якщо $a\ne0$, один корінь $x=\dfrac ba$; якщо $a=0$, $b\ne0$, коренів немає; якщо $a=0$, $b=0$, коренів безліч.</p>
+    <p class="ex">$5x-4=2x+8\;\Rightarrow\;3x=12\;\Rightarrow\;x=4$.</p>`],
+  ['Задачі на складання рівнянь', T`
+    <ul>
+      <li>За $x$ позначте невідоме, через яке легко виразити решту.</li>
+      <li>Рух: $s=vt$. Назустріч швидкості додаємо, навздогін віднімаємо.</li>
+      <li>Вік: через $n$ років до віку кожного додається $n$.</li>
+      <li>Перекладання: скільки забрали з одного місця, стільки додали в інше.</li>
+    </ul>
+    <p class="warn">Наприкінці перечитайте запитання: можливо, питають не $x$, а іншу величину чи інші одиниці.</p>`],
+];
+
+const LETTERS = 'АБВГД';
+const DRAFT = 'nmt-math-1';
+const $ = id => document.getElementById(id);
+const byId = {};
+TOPICS.forEach((list, t) => list.forEach((q, i) => { byId[`${t + 1}.${i + 1}`] = q; }));
+
+let state = null; // {name, order, pos, answers, started, memos}
+
+function save() {
+  try { localStorage.setItem(DRAFT, JSON.stringify(state)); } catch {}
+}
+function load() {
+  try { return JSON.parse(localStorage.getItem(DRAFT)); } catch { return null; }
+}
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT); } catch {}
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+}
+function show(id) {
+  for (const s of ['start', 'test', 'end', 'all']) $(s).hidden = s !== id;
+}
+const isDone = id => Boolean(state.answers[id]?.trim()) && !(byId[id].l && state.answers[id].includes('-'));
+
+function questionHtml(id) {
+  const q = byId[id], a = (state && state.answers[id]) || '';
+  let html = `<p class="question" id="qText">${q.q}</p>`;
+  if (q.l) {
+    html += '<div class="match"><section>' + q.l.map((l, i) =>
+      `<div><span class="letter">${i + 1}</span><span>${l}</span><select data-i="${i}" aria-label="Відповідь до ${i + 1}" class="${LETTERS.includes(a[i] || '?') ? 'set' : ''}"><option value="-">?</option>${
+        [...LETTERS].map(c => `<option${a[i] === c ? ' selected' : ''}>${c}</option>`).join('')}</select></div>`).join('')
+      + '</section><section>' + q.o.map((o, i) => `<div><span class="letter">${LETTERS[i]}</span><span>${o}</span></div>`).join('') + '</section></div>';
+  } else if (q.o) {
+    html += '<fieldset aria-labelledby="qText">' + q.o.map((o, i) =>
+      `<label class="option"><input type="radio" name="o${id}" value="${LETTERS[i]}"${a === LETTERS[i] ? ' checked' : ''}><span class="letter">${LETTERS[i]}</span><span>${o}</span></label>`).join('') + '</fieldset>';
+  } else {
+    html += `<label class="field" for="short">Відповідь (ціле число або десятковий дріб)</label><input type="text" id="short" maxlength="20" autocomplete="off">
+      <p class="error" id="shortError" role="alert"></p>`;
+  }
+  return html;
+}
+
+const badNumber = v => v.trim() !== '' && !/^[-−–]?\d+([.,]\d+)?$/.test(v.replace(/\s/g, ''));
+
+function renderNumbers() {
+  $('numbers').innerHTML = state.order.map((id, i) =>
+    `<li><button type="button" data-pos="${i}" class="${isDone(id) ? 'done' : ''}"${i === state.pos ? ' aria-current="step"' : ''} aria-label="Завдання ${i + 1}${isDone(id) ? ', є відповідь' : ''}">${i + 1}</button></li>`).join('');
+}
+
+function renderQuestion() {
+  const id = state.order[state.pos];
+  $('where').textContent = `Завдання ${state.pos + 1} з ${state.order.length} · № ${id}`;
+  $('card').innerHTML = questionHtml(id);
+  if ($('short')) {
+    $('short').value = state.answers[id] || '';
+    checkShort();
+  }
+  math($('card'));
+  $('prev').disabled = state.pos === 0;
+  $('next').textContent = state.pos === state.order.length - 1 ? 'До завершення' : 'Далі';
+  renderNumbers();
+  show('test');
+}
+
+function checkShort() {
+  $('shortError').textContent = badNumber($('short').value) ? 'Запишіть лише число, наприклад 12 або -0,5.' : '';
+}
+
+function go(pos) {
+  state.pos = pos;
+  save();
+  renderQuestion();
+  $('test').scrollIntoView();
+}
+
+$('card').addEventListener('input', e => {
+  const id = state.order[state.pos];
+  if (e.target.tagName === 'SELECT') {
+    state.answers[id] = [...$('card').querySelectorAll('select')].map(s => s.value).join('');
+    e.target.classList.toggle('set', e.target.value !== '-');
+  } else {
+    state.answers[id] = e.target.value;
+    if (e.target.id === 'short') checkShort();
+  }
+  save();
+  renderNumbers();
+});
+$('card').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'short') $('next').click(); });
+$('numbers').addEventListener('click', e => { if (e.target.dataset.pos) go(+e.target.dataset.pos); });
+$('prev').onclick = () => go(state.pos - 1);
+$('next').onclick = () => state.pos === state.order.length - 1 ? finish() : go(state.pos + 1);
+$('finish').onclick = finish;
+$('back').onclick = renderQuestion;
+
+function finish() {
+  const left = state.order.map((id, i) => isDone(id) ? 0 : i + 1).filter(Boolean);
+  $('endTitle').textContent = left.length ? 'Є завдання без повної відповіді' : 'Усі завдання виконано';
+  $('endText').textContent = left.length
+    ? `Номери: ${left.join(', ')}. Можна повернутися до них або надіслати як є.`
+    : 'Після надсилання змінити відповіді вже не вийде.';
+  $('send').textContent = 'Надіслати';
+  $('copy').hidden = true;
+  show('end');
+  $('endTitle').focus();
+}
+
+const payload = () => JSON.stringify({
+  name: state.name,
+  answers: state.answers,
+  minutes: Math.round((Date.now() - state.started) / 60000),
+  memos: state.memos,
+});
+
+$('send').onclick = async () => {
+  $('send').disabled = true;
+  $('send').textContent = 'Надсилаю…';
+  try {
+    if (!SEND_URL) throw new Error('SEND_URL is empty');
+    // Без заголовка JSON: інакше браузер шле попередній запит, якого Apps Script не підтримує.
+    const res = await fetch(SEND_URL, { method: 'POST', body: payload() });
+    if (!(await res.json()).ok) throw new Error('not ok');
+    clearDraft();
+    $('endTitle').textContent = 'Відповіді надіслано';
+    $('endText').textContent = 'Результат отримає вчителька. Сторінку можна закрити.';
+    $('endButtons').hidden = true;
+  } catch (err) {
+    console.error(err);
+    $('endTitle').textContent = 'Не вдалося надіслати';
+    $('endText').textContent = 'Відповіді збережено в цьому браузері. Перевірте інтернет і спробуйте ще раз або скопіюйте відповіді й надішліть учительці повідомленням.';
+    $('copy').hidden = false;
+    $('send').textContent = 'Спробувати ще раз';
+  }
+  $('send').disabled = false;
+  $('endTitle').focus();
+};
+
+$('copy').onclick = async () => {
+  const text = [state.name, ...Object.keys(byId).map(id => `${id}: ${state.answers[id] || 'без відповіді'}`)].join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copy').textContent = 'Скопійовано';
+  } catch {
+    prompt('Скопіюйте відповіді:', text);
+  }
+};
+
+$('startForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  if (!name) return $('name').focus();
+  state = { name, order: shuffle(Object.keys(byId)), pos: 0, answers: {}, started: Date.now(), memos: 0 };
+  save();
+  renderQuestion();
+};
+
+$('memoList').innerHTML = MEMOS.map(([title, html]) => `<details name="memo"><summary>${title}</summary>${html}</details>`).join('');
+$('openMemos').onclick = () => {
+  if (state) { state.memos++; save(); }
+  $('memos').showModal();
+};
+$('closeMemos').onclick = () => $('memos').close();
+
+// KaTeX підключено з defer, тому чекаємо на нього.
+addEventListener('DOMContentLoaded', () => {
+  math($('memoList'));
+  if (location.hash === '#all') { // для вчительки: усі завдання за номерами з листа
+    $('all').innerHTML = Object.keys(byId).map(id => `<div class="sheet" style="margin-bottom:16px"><p class="soft">№ ${id}</p>${questionHtml(id).replace(/id="[^"]*"/g, '')}</div>`).join('');
+    math($('all'));
+    return show('all');
+  }
+  state = load();
+  if (state) renderQuestion();
+});
+</script>
+</body>
+</html>
