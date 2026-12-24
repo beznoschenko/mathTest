@@ -399,7 +399,27 @@ function finish() {
   $('endTitle').focus();
 }
 
+// Формули LaTeX → звичайний текст для листа.
+function plain(tex) {
+  const arg = '\\s*(?:\\{([^{}]*)\\}|(\\w))';
+  const wrap = v => /^\w+$/.test(v) ? v : `(${v})`;
+  return tex.replace(/\$([^$]*)\$/g, (_, f) => f
+    .replace(/\{,\}/g, ',')
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\leqslant/g, '≤')
+    .replace(/\s*\\cdot\s*/g, ' · ')
+    .replace(new RegExp(`(:?)\\\\dfrac${arg}${arg}`, 'g'), (_, div, a, b, c, d) => {
+      const frac = `${wrap(a ?? b)}/${wrap(c ?? d)}`;
+      return div ? `:(${frac})` : frac;
+    })
+    .replace(/\^(?:\{([^{}]*)\}|(\w))/g, (_, a, b) => [...(a ?? b)].map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))
+    .replace(/\\ /g, ' ')
+    .replace(/-/g, '−')
+    .replace(/([\w)⁰¹²³⁴⁵⁶⁷⁸⁹])([+−=<≤:])/g, '$1 $2 '));
+}
+
 const payload = () => JSON.stringify({
+  tasks: Object.fromEntries(Object.entries(byId).map(([id, q]) => [id, { q: plain(q.q), l: q.l?.map(plain), o: q.o?.map(plain) }])),
   name: state.name,
   answers: state.answers,
   minutes: Math.round((Date.now() - state.started) / 60000),
